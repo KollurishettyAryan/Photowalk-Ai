@@ -1,0 +1,57 @@
+To run application:
+Backend:
+python -m pip install -r requirements.txt langgraph langchain-ollama
+if (!(Test-Path .env)) { Copy-Item .env.example .env }
+uvicorn main:app --reload --host 127.0.0.1 --port 8020
+
+Frontend: 
+npm install
+npm run dev -- --port 8011
+
+Pick a hobby, should be on agentic product
+Agent should have all typical, persona, guardrails, evals, 
+Must be easy to use by users 
+Multi agents
+Generate a synthetic data
+
+25% is on UI/Ux
+50 is on agentic ai, multi agents
+Idea: Photo walk
+
+
+## refers as FIXED
+
+Ideas from application:
+## 1. Found a gltich, when user is in homepage and clicks on reserve a spot from Explore walks, it is automatically showing registered eventhough user is not yet logged in. So when user clicks on events it should redirect to login page. Registration needs user details. 
+## 2. Whenever user host a walk, ai should analyze what is the event is on, and based on existing photos it should automatically assign a relavant image. There should be an option as, image can be selected automatically or user can upload image for their event.
+## 3. Mention hosts details separately.
+## 4. Make sure current existing events are under Aryan Profile as a host.
+## 5. If user clicks on their profile, then there should be events that hosted by that particular user.
+
+Left out:
+
+## Host details under events
+## Real photo assets.
+## An admin-only role for the Admin page.
+Better free-form LLM answers.
+## Morning wishes
+## Huge gap between Search bar and curated profile in home page.
+
+Credentials:
+admin@gmail.com
+admin1234
+
+
+Explanation part:
+
+Know about multi agents role
+Agents:
+Master Orchestrator
+Discovery agents
+Photography expert
+Registration agent
+Trust and safety agent
+Event planner
+
+Agent evaluation explanation part
+

@@ -1,0 +1,986 @@
+# PROJECT: PhotoWalk AI – Multi-Agent Photography Community Platform
+
+## 1. YOUR ROLE
+
+Act as a senior full-stack developer, UI/UX designer, Python developer and multi-agent AI architect.
+
+Your task is to design and develop a complete, functional MVP called **PhotoWalk AI**.
+
+Build this as a professional, user-friendly, visually impressive, AI-powered web application.
+
+Do not build just a normal event-booking website. The main focus of this project is a genuinely functional multi-agent AI ecosystem.
+
+The project must be modular, maintainable, responsive and easy to demonstrate.
+
+I have approximately 24 hours to complete the MVP, so prioritize essential working functionality over unnecessary complexity.
+
+---
+
+## 2. PROJECT IDEA
+
+PhotoWalk AI is a community-driven photography platform where photography enthusiasts can discover, organize and participate in photography walks across Indian cities.
+
+Users should be able to:
+
+1. Discover photography walks in their preferred cities.
+2. Create and publish their own photography walk events.
+3. Register for available events.
+4. Receive personalized recommendations through AI agents.
+5. Get photography guidance based on their camera equipment and experience.
+6. Connect with other photography enthusiasts through shared events.
+
+Supported example cities:
+
+- Bangalore
+- Hyderabad
+- Chennai
+- Mumbai
+- Delhi
+- Pune
+- Kolkata
+
+Photography categories:
+
+- Street Photography
+- Nature Photography
+- Wildlife Photography
+- Portrait Photography
+- Architecture Photography
+- Travel Photography
+- Night Photography
+- Landscape Photography
+
+The key USP is that multiple specialized AI agents collaborate to personalize the complete photo-walk experience.
+
+---
+
+## 3. TECHNOLOGY STACK
+
+Use the following technologies:
+
+### Frontend
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+- shadcn/ui
+- Lucide icons
+
+### Backend
+- Python
+- FastAPI
+- REST APIs
+
+### Multi-Agent AI
+- LangGraph
+- LangChain
+- Ollama as the LOCAL LLM provider
+- ChatOllama integration
+
+### Database
+- Supabase PostgreSQL
+
+### Maps
+- OpenStreetMap or Leaflet
+- Use location links or map embeds where appropriate.
+
+IMPORTANT:
+- Do not use OpenAI API.
+- Do not use OpenAI models or OpenAI API keys.
+- All LLM inference must happen through my locally running Ollama instance.
+- Do not introduce paid LLM dependencies.
+- Keep the LLM model configurable through environment variables.
+- Start with llama3.1:8b or an available compatible model. Check installed models rather than assuming one exists.
+- If the installed model is different, make the model configurable without changing agent logic.
+
+---
+
+## 4. FIRST-TIME USER ONBOARDING
+
+This is one of the most important features.
+
+When a user signs up for the first time and enters the dashboard, do not show a generic dashboard immediately.
+
+Instead, display a beautiful five-step onboarding wizard.
+
+Ask these five questions:
+
+### Question 1: Preferred Location
+Where would you like to attend photography walks?
+
+Options:
+- Bangalore
+- Hyderabad
+- Chennai
+- Mumbai
+- Delhi
+- Pune
+- Other
+
+Allow users to specify their preferred city.
+
+### Question 2: Photography Interests
+What type of photography interests you?
+
+Allow multiple selections:
+- Street
+- Nature
+- Wildlife
+- Portrait
+- Architecture
+- Travel
+- Night
+- Landscape
+
+### Question 3: Camera Details
+What equipment do you use?
+
+Options:
+- Smartphone
+- DSLR
+- Mirrorless
+- Film Camera
+- Other
+
+Allow users to enter:
+- Camera brand and model
+- Lens details
+- Additional equipment (optional)
+
+### Question 4: Preferred Group Size
+What group size do you prefer?
+
+Options:
+- Small group: 2–5 people
+- Medium group: 6–10 people
+- Large group: 11–20 people
+- No preference
+
+### Question 5: Photography Experience
+What is your current photography experience?
+
+Options:
+- Beginner
+- Intermediate
+- Advanced
+- Professional
+
+Also allow an optional preferred event budget:
+- Free events
+- Paid events
+- No preference
+
+Make onboarding interactive with:
+- Progress indicator
+- Back and Next buttons
+- Clear selection states
+- Attractive visual cards
+- Skip optional questions where appropriate
+
+Save all answers to the user's profile in Supabase.
+
+Allow users to edit their preferences later through Settings or Profile.
+
+IMPORTANT:
+The onboarding information must be passed to the AI agents and used to generate personalized recommendations.
+
+---
+
+## 5. MULTI-AGENT AI ARCHITECTURE
+
+This is the highest-priority technical component.
+
+Build a real multi-agent architecture using LangGraph.
+
+Implement ONE Master Orchestrator and FIVE specialized agents.
+
+Each agent must have:
+- A clearly defined persona.
+- A dedicated system prompt.
+- Specific responsibilities.
+- Access to relevant Python tools.
+- Structured inputs and outputs.
+- Guardrails.
+- Error handling.
+
+### AGENT 1: MASTER ORCHESTRATOR
+
+Role: Central coordinator.
+
+Responsibilities:
+- Understand user requests.
+- Retrieve relevant user profile information.
+- Identify which specialized agents are required.
+- Delegate tasks.
+- Coordinate agent outputs.
+- Handle multi-agent workflows.
+- Return a clear final response.
+
+Example:
+
+User: "Find a beginner-friendly street photography walk in Bangalore this weekend."
+
+Orchestrator should:
+1. Read the user profile.
+2. Delegate event discovery to Discovery Agent.
+3. Ask Photography Expert to evaluate suitability.
+4. Combine the results.
+5. Return personalized recommendations.
+
+Use LangGraph state management and conditional routing.
+
+### AGENT 2: DISCOVERY AGENT
+
+Persona: Friendly photography community assistant.
+
+Responsibilities:
+- Find relevant photo-walk events.
+- Filter by city, date and photography style.
+- Consider the user's experience level.
+- Consider preferred group size.
+- Consider budget.
+- Rank events based on profile relevance.
+
+Example:
+A beginner interested in street photography in Bangalore should receive relevant beginner-friendly street photography events in Bangalore.
+
+Tools:
+- search_events()
+- filter_events()
+- get_user_preferences()
+- check_event_availability()
+
+### AGENT 3: EVENT PLANNER AGENT
+
+Persona: Professional photography event organizer.
+
+Responsibilities:
+- Generate event titles.
+- Create attractive event descriptions.
+- Recommend suitable photography locations.
+- Suggest event schedules.
+- Recommend group sizes.
+- Suggest photography themes and activities.
+- Validate mandatory event fields.
+
+Event creation should support natural-language input.
+
+Example:
+
+"I want to organize a street photography walk in Bangalore for 15 people next Sunday, charging ₹199."
+
+The agent should generate a structured event draft.
+
+Mandatory event fields:
+- Event title
+- Description
+- City
+- Exact location or meeting point
+- Date
+- Start time
+- End time
+- Photography style
+- Maximum participants
+- Registration fee
+- Organizer information
+- Equipment recommendations
+- Experience level
+
+IMPORTANT:
+Never publish an event automatically.
+
+Require organizer approval before publishing.
+
+### AGENT 4: REGISTRATION AGENT
+
+Persona: Accurate and reliable booking assistant.
+
+Responsibilities:
+- Register users for events.
+- Check available seats.
+- Prevent duplicate registrations.
+- Validate user information.
+- Confirm bookings only after successful database operations.
+- Manage cancellations.
+- Handle waitlists when events are full.
+
+IMPORTANT:
+We are NOT implementing coupon codes or coupon functionality.
+
+Do not create coupon tables, coupon fields, coupon interfaces or coupon-related logic.
+
+Use synthetic payment status for demonstration purposes if required.
+
+Do not integrate a real payment gateway in the MVP.
+
+Never falsely claim that a booking or payment has succeeded.
+
+### AGENT 5: PHOTOGRAPHY EXPERT AGENT
+
+Persona: Experienced photography mentor.
+
+Responsibilities:
+- Recommend suitable camera equipment.
+- Suggest lenses based on photography style.
+- Recommend photography techniques.
+- Suggest camera settings.
+- Provide shooting tips based on event location and time.
+- Recommend subjects and photography challenges.
+- Consider the user's camera model and experience level.
+
+Example:
+
+User uses a smartphone and wants to attend a night photography walk.
+
+The agent should provide smartphone-specific night photography suggestions rather than DSLR-specific advice.
+
+Tools:
+- get_camera_profile()
+- recommend_equipment()
+- generate_shooting_tips()
+- recommend_photography_themes()
+
+### AGENT 6: TRUST & SAFETY AGENT
+
+Persona: Responsible platform moderator.
+
+Responsibilities:
+- Validate event descriptions.
+- Flag inappropriate or misleading content.
+- Identify missing event information.
+- Check event capacity and date consistency.
+- Identify potentially unsafe event instructions.
+- Protect user privacy.
+- Ensure events follow platform guidelines.
+
+IMPORTANT:
+This agent should flag suspicious or incomplete information rather than inventing corrections.
+
+It must not publish or modify events without organizer authorization.
+
+---
+
+## 6. MULTI-AGENT COLLABORATION WORKFLOWS
+
+Implement the following actual workflows.
+
+### Workflow A: Personalized Event Discovery
+
+1. User enters a natural-language query.
+2. Master Orchestrator retrieves the user's onboarding profile.
+3. Discovery Agent searches the database.
+4. Photography Expert evaluates suitability.
+5. Orchestrator combines results.
+6. Frontend displays personalized event recommendations.
+
+### Workflow B: AI-Powered Event Creation
+
+1. Organizer enters a natural-language event idea.
+2. Master Orchestrator delegates to Event Planner.
+3. Photography Expert suggests locations, photography themes and equipment.
+4. Trust & Safety Agent validates the generated draft.
+5. Orchestrator presents the completed draft.
+6. Organizer reviews and edits it.
+7. Organizer explicitly approves publication.
+8. Backend saves the published event.
+
+### Workflow C: Event Registration
+
+1. User opens an event.
+2. Registration Agent checks availability.
+3. User provides registration details.
+4. Agent validates registration.
+5. Backend creates booking transactionally.
+6. Booking confirmation is displayed only after successful database insertion.
+
+If the event is full, offer a waitlist instead of confirming a booking.
+
+### Workflow D: Photography Assistance
+
+1. User selects an event.
+2. User asks a photography-related question.
+3. Orchestrator retrieves the event and user camera profile.
+4. Photography Expert generates personalized advice.
+5. Response is displayed in the AI assistant.
+
+Use LangGraph to implement these workflows with shared state and conditional routing.
+
+---
+
+## 7. WEBSITE PAGES AND USER EXPERIENCE
+
+Create the following pages.
+
+### PAGE 1: HOMEPAGE
+
+Build a visually impressive landing page.
+
+Include:
+- Premium photography hero section.
+- Strong headline: "Discover. Connect. Capture."
+- Short platform description.
+- Search bar.
+- Explore PhotoWalks button.
+- Create Event button.
+- Featured photography walks.
+- Popular cities.
+- Photography categories.
+- How it works section.
+- Footer.
+
+Use high-quality photography images.
+
+### PAGE 2: USER ONBOARDING
+
+Build the five-question onboarding wizard described above.
+
+### PAGE 3: PERSONALIZED DASHBOARD
+
+This should be the main user dashboard.
+
+Display:
+- Welcome message.
+- User's preferred city.
+- Personalized event recommendations.
+- Upcoming photography walks.
+- Popular photography locations.
+- Suggested photography challenges.
+- AI Photography Assistant.
+- Quick actions: Explore, Create Event, My Bookings.
+
+The dashboard must use the saved onboarding profile.
+
+### PAGE 4: EXPLORE PHOTOWALKS
+
+Features:
+- Search by city.
+- Filter by date.
+- Filter by photography category.
+- Filter by experience level.
+- Filter by registration fee.
+- Filter by available seats.
+- Sort by relevance and date.
+
+Display events in attractive photography cards.
+
+### PAGE 5: EVENT DETAILS
+
+Display:
+- Event cover image.
+- Event title.
+- Full description.
+- Organizer details.
+- Exact meeting location.
+- Map or location link.
+- Date and time.
+- Photography style.
+- Experience level.
+- Registration fee.
+- Maximum participants.
+- Remaining seats.
+- Equipment recommendations.
+- Register button.
+
+### PAGE 6: CREATE EVENT
+
+Include:
+- Natural-language AI event creation input.
+- Structured event form.
+- AI-generated description.
+- AI location suggestions.
+- Schedule recommendations.
+- Organizer editing.
+- Draft preview.
+- Publish button.
+
+The event must require explicit organizer approval before publishing.
+
+### PAGE 7: MY BOOKINGS
+
+Display:
+- Registered events.
+- Booking status.
+- Event date.
+- Location.
+- Booking details.
+- Cancellation option.
+
+### PAGE 8: AI PHOTOGRAPHY ASSISTANT
+
+Create a chat interface where users can ask:
+- Which photography walk should I attend?
+- What camera should I carry?
+- How do I capture better street photographs?
+- Suggest photography locations near my preferred city.
+- Help me organize a photography walk.
+
+Route requests to the appropriate agents.
+
+### PAGE 9: PROFILE AND SETTINGS
+
+Allow users to:
+- View and edit their profile.
+- Update onboarding preferences.
+- Change photography interests.
+- Update camera equipment.
+- Change experience level.
+- View their hosted events and registrations.
+
+### PAGE 10: ADMIN / AGENT EVALUATION DASHBOARD
+
+Build a simple developer-facing dashboard.
+
+Display:
+- Agent execution history.
+- Agent names.
+- Input and output summaries.
+- Tools called.
+- Workflow status.
+- Execution errors.
+- Evaluation test results.
+
+This is important for demonstrating that the application has actual multi-agent functionality.
+
+---
+
+## 8. UI/UX DESIGN REQUIREMENTS
+
+The visual quality is extremely important.
+
+Design a premium, modern photography community platform.
+
+Design direction:
+- Dark charcoal and black backgrounds.
+- White and soft grey typography.
+- Warm orange accent color.
+- Large photography images.
+- Clean event cards.
+- Subtle animations.
+- Smooth transitions.
+- Rounded cards.
+- Modern typography.
+- Consistent spacing.
+
+Use responsive design for desktop, tablet and mobile.
+
+Avoid generic admin dashboard designs.
+
+The homepage should feel like a premium photography and travel community platform.
+
+Use Lucide icons.
+
+Use reusable components.
+
+Add:
+- Skeleton loading states.
+- Empty states.
+- Success notifications.
+- Error messages.
+- Form validation.
+- Clear navigation.
+- Accessible controls.
+
+Use real photography assets from suitable image sources or locally stored assets. Do not depend on unreliable image URLs.
+
+---
+
+## 9. DATABASE DESIGN
+
+Use Supabase PostgreSQL.
+
+Create the following tables:
+
+### users
+- id
+- name
+- email
+- city
+- created_at
+
+### user_preferences
+- id
+- user_id
+- preferred_city
+- photography_interests
+- camera_type
+- camera_brand
+- camera_model
+- lens_details
+- preferred_group_size
+- experience_level
+- preferred_budget
+- onboarding_completed
+
+### events
+- id
+- organizer_id
+- title
+- description
+- city
+- exact_location
+- latitude
+- longitude
+- event_date
+- start_time
+- end_time
+- photography_style
+- experience_level
+- max_participants
+- registration_fee
+- equipment_recommendations
+- event_status
+- created_at
+
+### registrations
+- id
+- event_id
+- user_id
+- booking_status
+- payment_status
+- amount
+- registered_at
+
+### photography_styles
+- id
+- style_name
+- description
+
+### agent_logs
+- id
+- user_id
+- agent_name
+- task
+- input_summary
+- output_summary
+- execution_status
+- created_at
+
+Use suitable foreign keys and indexes.
+
+Implement appropriate Supabase Row Level Security policies.
+
+Prevent:
+- Duplicate event registrations.
+- Overbooking.
+- Unauthorized event modification.
+- Unauthorized access to private user information.
+
+Use backend validation for all critical operations.
+
+---
+
+## 10. SYNTHETIC DATA
+
+Use synthetic data because real event data may not be available.
+
+Create at least 20 sample photography walk events across:
+
+- Bangalore
+- Hyderabad
+- Chennai
+- Mumbai
+- Delhi
+
+Include different:
+- Photography styles.
+- Event dates.
+- Registration fees.
+- Group sizes.
+- Experience levels.
+- Event capacities.
+
+Create sample user profiles for testing personalization.
+
+Clearly label demo data as sample data.
+
+Never present synthetic events as real confirmed events.
+
+---
+
+## 11. PERSONAS AND GUARDRAILS
+
+Create separate system prompts for each agent.
+
+Each agent should have:
+- Defined identity.
+- Role.
+- Objectives.
+- Allowed actions.
+- Restricted actions.
+- Tool access.
+- Expected output schema.
+
+Important platform guardrails:
+
+1. Never publish events without organizer approval.
+2. Never confirm bookings without database verification.
+3. Never exceed event capacity.
+4. Never expose private user information.
+5. Never invent event availability.
+6. Never invent payment confirmation.
+7. Never change registration fees without authorization.
+8. Ask for missing mandatory event details.
+9. Flag inappropriate event descriptions.
+10. Return structured outputs wherever appropriate.
+11. Handle LLM timeouts and tool failures gracefully.
+12. Do not allow agents to execute arbitrary SQL or unrestricted code.
+
+Implement human-in-the-loop approval for event publication.
+
+---
+
+## 12. AGENT EVALUATION FRAMEWORK
+
+Create an evaluations directory.
+
+Write test cases for all agents.
+
+Minimum evaluation scenarios:
+
+### Discovery Agent
+- Correct city filtering.
+- Correct photography category filtering.
+- Correct experience-level recommendations.
+- Personalized recommendations using onboarding details.
+
+### Event Planner Agent
+- Generates complete event drafts.
+- Handles missing information.
+- Produces valid structured outputs.
+- Does not publish without approval.
+
+### Registration Agent
+- Valid booking.
+- Duplicate booking rejection.
+- Full event handling.
+- Waitlist handling.
+- Invalid user details.
+
+### Photography Expert Agent
+- Camera-specific recommendations.
+- Beginner-friendly advice.
+- Photography-style recommendations.
+- Relevant equipment suggestions.
+
+### Trust & Safety Agent
+- Inappropriate description detection.
+- Missing event details.
+- Capacity validation.
+- Unsafe or misleading event content.
+
+### Orchestrator
+- Correct agent routing.
+- Multi-agent collaboration.
+- Correct final response.
+- Graceful handling of agent failures.
+
+Implement automated tests using pytest.
+
+Track:
+- Task completion rate.
+- Agent routing accuracy.
+- Tool execution success.
+- Booking validation accuracy.
+- Guardrail violation rate.
+- Recommendation relevance.
+
+Create a simple evaluation dashboard displaying actual test results.
+
+Never fabricate evaluation scores.
+
+---
+
+## 13. PROJECT STRUCTURE
+
+Keep frontend and backend separate.
+
+Suggested structure:
+
+photowalk-ai/
+|
+|-- frontend/
+|   |-- app/
+|   |-- components/
+|   |-- hooks/
+|   |-- lib/
+|   |-- public/
+|   |-- types/
+|   |-- package.json
+|
+|-- backend/
+|   |-- main.py
+|   |-- agents/
+|   |   |-- orchestrator.py
+|   |   |-- discovery_agent.py
+|   |   |-- event_planner_agent.py
+|   |   |-- registration_agent.py
+|   |   |-- photography_expert_agent.py
+|   |   |-- trust_safety_agent.py
+|   |
+|   |-- tools/
+|   |-- prompts/
+|   |-- workflows/
+|   |-- evaluations/
+|   |-- database/
+|   |-- schemas/
+|   |-- tests/
+|   |-- requirements.txt
+|   |-- .env.example
+|
+|-- README.md
+
+You may improve this structure when necessary.
+
+---
+
+## 14. OLLAMA CONFIGURATION
+
+Configure Ollama through environment variables.
+
+Example:
+
+OLLAMA_BASE_URL=http://localhost:11434
+OLLAMA_MODEL=llama3.1:8b
+
+Do not assume the model is installed.
+
+Check available Ollama models.
+
+Use LangChain ChatOllama integration.
+
+All agents should share the configured local LLM instance where appropriate.
+
+Do not call OpenAI APIs.
+
+Implement:
+- LLM timeout handling.
+- Error handling.
+- Model configuration.
+- Structured response validation.
+- Logging for agent execution.
+
+---
+
+## 15. IMPLEMENTATION STRATEGY
+
+Do not attempt to generate the entire project in one step.
+
+Build it in the following stages.
+
+STAGE 1: Project setup
+- Create frontend and backend.
+- Install dependencies.
+- Configure environment variables.
+- Verify Next.js and FastAPI run.
+
+STAGE 2: UI development
+- Build homepage.
+- Build onboarding.
+- Build dashboard.
+- Build Explore page.
+- Build Event Details.
+- Build Create Event.
+- Build My Bookings.
+
+STAGE 3: Database
+- Create database schema.
+- Configure Supabase.
+- Insert synthetic data.
+- Connect backend APIs.
+
+STAGE 4: Multi-agent implementation
+- Configure Ollama.
+- Build individual agents.
+- Implement Python tools.
+- Build LangGraph orchestrator.
+- Implement agent workflows.
+
+STAGE 5: Integration
+- Connect frontend to backend.
+- Implement personalized recommendations.
+- Implement event creation.
+- Implement registration.
+- Implement photography assistant.
+
+STAGE 6: Guardrails and evaluation
+- Implement agent personas.
+- Add approval mechanisms.
+- Add validation.
+- Write automated tests.
+- Build evaluation dashboard.
+
+STAGE 7: Final polish
+- Improve UI/UX.
+- Test responsive design.
+- Fix bugs.
+- Write README.
+- Prepare demonstration.
+
+---
+
+## 16. IMPORTANT DEVELOPMENT INSTRUCTIONS
+
+Follow these rules throughout development:
+
+1. Do not generate placeholder functionality for important features.
+2. Build real agent workflows using LangGraph.
+3. Do not make five independent chatbots and call them a multi-agent system.
+4. Agents must collaborate through shared state and orchestrated workflows.
+5. Agents must execute actual tools.
+6. Store onboarding preferences in the database.
+7. Use saved preferences when generating recommendations.
+8. Never use OpenAI API.
+9. Never implement coupon functionality.
+10. Never claim an operation succeeded without backend confirmation.
+11. Use clean and reusable code.
+12. Handle all loading, success and error states.
+13. Keep API keys and secrets out of source code.
+14. Create clear setup instructions.
+15. Do not overwrite existing files without inspecting them first.
+16. Do not move to the next stage until the current stage runs successfully.
+17. If credentials or external services are unavailable, implement a clearly identified local demo mode rather than pretending the integration works.
+18. Keep the application achievable within the 24-hour MVP deadline.
+
+---
+
+## 17. FINAL EXPECTED DELIVERABLE
+
+At completion, I should have:
+
+1. A fully working responsive PhotoWalk AI website.
+2. First-time user onboarding with five questions.
+3. Personalized user dashboard.
+4. Event discovery and filtering.
+5. AI-powered event creation.
+6. Event registration and capacity management.
+7. Five specialized AI agents.
+8. One Master Orchestrator using LangGraph.
+9. Ollama-based local LLM integration.
+10. Supabase database integration.
+11. Agent personas and guardrails.
+12. Automated agent evaluation tests.
+13. Agent execution dashboard.
+14. Synthetic sample data.
+15. README with installation and execution instructions.
+
+The final demonstration must clearly prove that the agents collaborate to complete actual user tasks.
+
+---
+
+## FIRST ACTION
+
+Before writing application code:
+
+1. Inspect my existing VS Code workspace.
+2. Check Python and Node.js versions.
+3. Check whether Ollama is installed and running.
+4. Check which Ollama models are available.
+5. Check whether Supabase credentials are configured.
+6. Identify missing dependencies.
+7. Create a concise implementation plan.
+
+Then begin STAGE 1.
+
+Do not simply explain how to build the project. Actually create the files, implement the functionality, run the application and test it.
+
+Work incrementally and prioritize a working MVP over unnecessary features.

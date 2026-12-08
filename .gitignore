@@ -1,0 +1,10 @@
+node_modules/
+.next/
+dist/
+__pycache__/
+.pytest_cache/
+.venv/
+.venv-ai/
+.env
+backend/data/
+*.pyc

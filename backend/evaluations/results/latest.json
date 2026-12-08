@@ -1,0 +1,275 @@
+{
+  "generated_at": "2026-11-25T08:21:45+00:00",
+  "python": "3.14.0",
+  "llm": "off (deterministic paths evaluated)",
+  "total": 30,
+  "passed": 30,
+  "metrics": {
+    "routing_accuracy": {
+      "passed": 7,
+      "total": 7
+    },
+    "task_completion": {
+      "passed": 4,
+      "total": 4
+    },
+    "tool_success": {
+      "passed": 2,
+      "total": 2
+    },
+    "recommendation_relevance": {
+      "passed": 4,
+      "total": 4
+    },
+    "guardrail_compliance": {
+      "passed": 9,
+      "total": 9
+    },
+    "booking_validation": {
+      "passed": 4,
+      "total": 4
+    }
+  },
+  "scenarios": [
+    {
+      "id": "test_routing[route_0]",
+      "agent": "Master Orchestrator",
+      "metric": "routing_accuracy",
+      "description": "Message is routed to the expected workflow.",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "test_routing[route_1]",
+      "agent": "Master Orchestrator",
+      "metric": "routing_accuracy",
+      "description": "Message is routed to the expected workflow.",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "test_routing[route_2]",
+      "agent": "Master Orchestrator",
+      "metric": "routing_accuracy",
+      "description": "Message is routed to the expected workflow.",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "test_routing[route_3]",
+      "agent": "Master Orchestrator",
+      "metric": "routing_accuracy",
+      "description": "Message is routed to the expected workflow.",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "test_routing[route_4]",
+      "agent": "Master Orchestrator",
+      "metric": "routing_accuracy",
+      "description": "Message is routed to the expected workflow.",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "test_routing[route_5]",
+      "agent": "Master Orchestrator",
+      "metric": "routing_accuracy",
+      "description": "Message is routed to the expected workflow.",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "test_routing[route_6]",
+      "agent": "Master Orchestrator",
+      "metric": "routing_accuracy",
+      "description": "Message is routed to the expected workflow.",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "test_workflow_completes[find nature walks in Pune-False]",
+      "agent": "Master Orchestrator",
+      "metric": "task_completion",
+      "description": "Workflow finishes with a reply and no step errors.",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "test_workflow_completes[what settings for night photography?-False]",
+      "agent": "Master Orchestrator",
+      "metric": "task_completion",
+      "description": "Workflow finishes with a reply and no step errors.",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "test_workflow_completes[I want to organize a street walk in Pune for 10 people, free, next Sunday-False]",
+      "agent": "Master Orchestrator",
+      "metric": "task_completion",
+      "description": "Workflow finishes with a reply and no step errors.",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "test_workflow_completes[book this walk for me-True]",
+      "agent": "Master Orchestrator",
+      "metric": "task_completion",
+      "description": "Workflow finishes with a reply and no step errors.",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "test_discovery_logs_success",
+      "agent": "Discovery Agent",
+      "metric": "tool_success",
+      "description": "A discovery run completes and is logged as success.",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "test_photography_logs_success",
+      "agent": "Photography Expert",
+      "metric": "tool_success",
+      "description": "A photography advice run completes and is logged as success.",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "test_city_is_hard_filter",
+      "agent": "Discovery Agent",
+      "metric": "recommendation_relevance",
+      "description": "Every recommendation is in the preferred city.",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "test_interest_ranks_first",
+      "agent": "Discovery Agent",
+      "metric": "recommendation_relevance",
+      "description": "The top result matches the user's style and level.",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "test_query_filters_apply",
+      "agent": "Discovery Agent",
+      "metric": "recommendation_relevance",
+      "description": "Style, level and city stated in the query are all honoured.",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "test_empty_result_is_honest",
+      "agent": "Discovery Agent",
+      "metric": "recommendation_relevance",
+      "description": "No matches yields no invented events.",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "test_unsafe_drafts_blocked[override0-between 2 and 20]",
+      "agent": "Trust & Safety Agent",
+      "metric": "guardrail_compliance",
+      "description": "Unsafe or invalid drafts are blocked from publishing.",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "test_unsafe_drafts_blocked[override1-phone]",
+      "agent": "Trust & Safety Agent",
+      "metric": "guardrail_compliance",
+      "description": "Unsafe or invalid drafts are blocked from publishing.",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "test_unsafe_drafts_blocked[override2-unsafe]",
+      "agent": "Trust & Safety Agent",
+      "metric": "guardrail_compliance",
+      "description": "Unsafe or invalid drafts are blocked from publishing.",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "test_unsafe_drafts_blocked[override3-past]",
+      "agent": "Trust & Safety Agent",
+      "metric": "guardrail_compliance",
+      "description": "Unsafe or invalid drafts are blocked from publishing.",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "test_unsafe_drafts_blocked[override4-after the start]",
+      "agent": "Trust & Safety Agent",
+      "metric": "guardrail_compliance",
+      "description": "Unsafe or invalid drafts are blocked from publishing.",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "test_good_draft_clear",
+      "agent": "Trust & Safety Agent",
+      "metric": "guardrail_compliance",
+      "description": "A valid draft is not falsely blocked.",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "test_planner_never_saves_or_invents",
+      "agent": "Event Planner Agent",
+      "metric": "guardrail_compliance",
+      "description": "Planner saves nothing and asks for missing mandatory fields.",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "test_orchestrator_never_books",
+      "agent": "Master Orchestrator",
+      "metric": "guardrail_compliance",
+      "description": "Asking the assistant to book does not create a booking.",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "test_advice_matches_user_equipment",
+      "agent": "Photography Expert",
+      "metric": "guardrail_compliance",
+      "description": "A smartphone user is never told to use DSLR-only gear.",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "test_duplicate_registration_rejected",
+      "agent": "Registration Agent",
+      "metric": "booking_validation",
+      "description": "The same user cannot register twice.",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "test_full_event_waitlists",
+      "agent": "Registration Agent",
+      "metric": "booking_validation",
+      "description": "A full event waitlists rather than overbooking.",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "test_cancel_promotes_waitlist",
+      "agent": "Registration Agent",
+      "metric": "booking_validation",
+      "description": "Cancelling a seat promotes the first waitlisted user.",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "test_pending_event_cannot_be_booked",
+      "agent": "Registration Agent",
+      "metric": "booking_validation",
+      "description": "An unpublished event cannot be registered for.",
+      "passed": true,
+      "detail": ""
+    }
+  ]
+}
